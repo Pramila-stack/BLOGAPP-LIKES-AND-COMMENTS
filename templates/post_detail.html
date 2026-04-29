@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="col">
+    <div class="card h-auto mt-4">
+      <div class="card-body">
+        
+        <h5 class="card-title">
+            <a href="" class="text-decoration-none text-dark">{{ post.title }}</a>
+        </h5>
+
+        <p class="card-text">
+            {{ post.content }}
+        </p>
+        
+        <p class="card-text">Author: @{{ post.user.username }}</p>
+
+        <p class="card-text">Likes: {{ post.total_likes }}</p>
+
+        {% if user in post.likes.all %}
+        <form action="{% url 'like-post' post.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger">Unlike</button>
+        </form>
+        {% else %}
+        <form action="{% url 'like-post' post.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-success">Like</button>
+        </form>
+        {% endif %}
+
+        {% if user == post.user %}
+
+        <a href="{% url 'update-post' post.pk %}" class="btn btn-outline-success mt-2">Update</a>
+        <a href="{% url 'delete-post' post.pk %}" class="btn btn-outline-danger mt-2">Delete</a>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+<hr>
+
+<h2>Comments</h2>
+{% for comment in comments %}
+<div>
+    <p>@{{ comment.user.username }}</p>
+    <p>-{{ comment.content }}</p>
+    <small>{{ comment.created_at }}</small>
+</div>
+<hr>
+{% empty %}
+No comments yet.
+{% endfor %}
+
+{% if user != post.user %}
+<h2>Add Comment</h2>
+<form action="" method="post">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit">Add Comment</button>
+</form>
+{% endif %}
+
+
+{% endblock content %}

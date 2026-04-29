@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+  <div class="col">
+    <div class="card h-100 mt-4">
+      <div class="card-body">
+        
+        <h3>Delete Post</h3>
+
+        <p class="card-text">Do you really want to delete "{{ post.title }}"?</p>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger">Yes,Delete</button>
+        </form>
+
+        <a href="{% url 'post-detail' post.pk %}" class="btn btn-outline-success mt-2">Go back</a>
+     
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
